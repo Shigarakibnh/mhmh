@@ -1,0 +1,51 @@
+<div class="game-container">
+    <h1>لعبة الاختيارات الذكية 🎮</h1>
+    <div id="setup-area">
+        <p>اختار واحداً من المسارات التالية:</p>
+        <div class="buttons-area">
+            <button class="btn btn-red" onclick="showResult('red')">المسار الأحمر</button>
+            <button class="btn btn-blue" onclick="showResult('blue')">المسار الأزرق</button>
+        </div>
+    </div>
+
+    <div id="result-area">
+        <h2 id="result-text"></h2>
+        <img id="result-image" src="" alt="النتيجة">
+        <br>
+        <button class="btn reset-btn" onclick="resetGame()">جرب خياراً آخر</button>
+    </div>
+</div>
+
+<style>
+    body { background-color: #f4f7f6; font-family: sans-serif; text-align: center; direction: rtl; padding: 20px; }
+    .game-container { margin-top: 50px; padding: 30px; background: white; display: inline-block; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 90%; max-width: 450px; }
+    .btn { color: white; border: none; padding: 15px 30px; margin: 10px; border-radius: 12px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; width: 80%; }
+    .btn-red { background-color: #e74c3c; }
+    .btn-blue { background-color: #3498db; }
+    #result-area { display: none; margin-top: 20px; }
+    #result-image { width: 100%; border-radius: 15px; margin-top: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .reset-btn { background-color: #34495e; }
+</style>
+
+<script>
+    function showResult(choice) {
+        document.getElementById('setup-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+        const text = document.getElementById('result-text');
+        const img = document.getElementById('result-image');
+
+        if (choice === 'red') {
+            text.innerText = "لقد اخترت المسار الأحمر! 🔴";
+            img.src = "https://i.ibb.co/WNN0w6jX/8ef72507e110ebb527288bd2282b3cad.jpg"; 
+        } else if (choice === 'blue') {
+            text.innerText = "لقد اخترت المسار الأزرق! 🔵";
+            img.src = "https://i.ibb.co/jkcY3vbB/c92a3330195ee8b1e4eeb8232b3899da.jpg";
+        }
+    }
+
+    function resetGame() {
+        document.getElementById('setup-area').style.display = 'block';
+        document.getElementById('result-area').style.display = 'none';
+    }
+</script>
+
